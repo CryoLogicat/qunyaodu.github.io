@@ -28,18 +28,16 @@
   <style>
     :root {
       --bg: #f8fafc;
-      --bg-elevated: rgba(255, 255, 255, 0.85);
-      --card: #ffffff;
-      --card-hover: #fcfdff;
+      --bg-elevated: rgba(248, 250, 252, 0.82);
+      --card: rgba(255, 255, 255, 0.78);
+      --card-solid: #ffffff;
       --text: #0f172a;
       --muted: #475569;
       --subtle: #64748b;
-      --line: #e2e8f0;
-      --line-strong: #cbd5e1;
+      --line: rgba(15, 23, 42, 0.09);
+      --line-strong: rgba(15, 23, 42, 0.18);
       --accent: #4f46e5;
       --accent-2: #0d9488;
-      --accent-soft: rgba(79, 70, 229, 0.09);
-      --accent-glow: rgba(79, 70, 229, 0.16);
       --indigo: #4f46e5;
       --indigo-soft: rgba(79, 70, 229, 0.1);
       --teal: #0d9488;
@@ -51,8 +49,8 @@
       --emerald: #059669;
       --emerald-soft: rgba(5, 150, 105, 0.1);
       --dot-color: rgba(15, 23, 42, 0.065);
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 10px 30px -12px rgba(15, 23, 42, 0.1);
+      --shadow-sm: 0 2px 10px -4px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 14px 32px -12px rgba(15, 23, 42, 0.12);
       --max-width: 960px;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       --font-serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, "Noto Serif SC", serif;
@@ -61,18 +59,16 @@
 
     [data-theme="dark"] {
       --bg: #0b0f17;
-      --bg-elevated: rgba(15, 23, 42, 0.78);
-      --card: #111827;
-      --card-hover: #161f32;
+      --bg-elevated: rgba(11, 15, 23, 0.8);
+      --card: rgba(17, 24, 39, 0.72);
+      --card-solid: #111827;
       --text: #f1f5f9;
       --muted: #94a3b8;
       --subtle: #64748b;
-      --line: #1e293b;
-      --line-strong: #334155;
+      --line: rgba(148, 163, 184, 0.14);
+      --line-strong: rgba(148, 163, 184, 0.28);
       --accent: #818cf8;
       --accent-2: #2dd4bf;
-      --accent-soft: rgba(129, 140, 248, 0.14);
-      --accent-glow: rgba(45, 212, 191, 0.16);
       --indigo: #818cf8;
       --indigo-soft: rgba(129, 140, 248, 0.14);
       --teal: #2dd4bf;
@@ -84,8 +80,8 @@
       --emerald: #34d399;
       --emerald-soft: rgba(52, 211, 153, 0.14);
       --dot-color: rgba(148, 163, 184, 0.08);
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-      --shadow-md: 0 14px 36px -12px rgba(0, 0, 0, 0.55);
+      --shadow-sm: 0 2px 10px -4px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 18px 36px -14px rgba(0, 0, 0, 0.55);
     }
 
     *,
@@ -104,23 +100,23 @@
       margin: 0;
       background-color: var(--bg);
       background-image:
-        radial-gradient(ellipse 65% 45% at 15% -5%, var(--indigo-soft), transparent 60%),
-        radial-gradient(ellipse 55% 40% at 85% 0%, var(--teal-soft), transparent 60%),
-        radial-gradient(ellipse 50% 35% at 50% 10%, var(--amber-soft), transparent 65%),
+        radial-gradient(ellipse 65% 45% at 12% -5%, var(--indigo-soft), transparent 60%),
+        radial-gradient(ellipse 55% 40% at 88% 2%, var(--teal-soft), transparent 60%),
+        radial-gradient(ellipse 50% 35% at 50% 12%, var(--amber-soft), transparent 65%),
         radial-gradient(var(--dot-color) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
       background-attachment: fixed, fixed, fixed, scroll;
       color: var(--text);
       font-family: var(--font-sans);
       font-size: 16px;
-      line-height: 1.68;
+      line-height: 1.7;
       text-rendering: optimizeLegibility;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     ::selection {
-      background: var(--accent-soft);
-      color: var(--accent);
+      background: var(--indigo-soft);
+      color: var(--indigo);
     }
 
     a {
@@ -149,7 +145,7 @@
     .navbar-inner {
       width: min(var(--max-width), calc(100% - 40px));
       margin: 0 auto;
-      height: 60px;
+      height: 58px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -164,15 +160,14 @@
       font-family: var(--font-mono);
       font-size: 0.88rem;
       font-weight: 600;
-      letter-spacing: -0.01em;
     }
 
     .brand-dot {
-      width: 8px;
-      height: 8px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 0 10px var(--accent);
+      background: linear-gradient(135deg, var(--indigo), var(--teal));
+      box-shadow: 0 0 10px var(--indigo-soft);
     }
 
     .nav-right {
@@ -190,8 +185,8 @@
 
     .nav-links a {
       padding: 6px 11px;
-      border-radius: 8px;
-      font-size: 0.88rem;
+      border-radius: 999px;
+      font-size: 0.87rem;
       font-weight: 500;
       color: var(--muted);
       transition: color 0.15s ease, background-color 0.15s ease;
@@ -199,7 +194,7 @@
 
     .nav-links a:hover {
       color: var(--text);
-      background: var(--accent-soft);
+      background: var(--indigo-soft);
     }
 
     .ctrl-btn {
@@ -208,11 +203,11 @@
       gap: 6px;
       padding: 6px 11px;
       border: 1px solid var(--line);
-      border-radius: 8px;
+      border-radius: 999px;
       background: var(--card);
       color: var(--muted);
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       cursor: pointer;
       transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
     }
@@ -233,67 +228,54 @@
     .page {
       width: min(var(--max-width), calc(100% - 40px));
       margin: 0 auto;
-      padding: 44px 0 64px;
+      padding: 48px 0 64px;
     }
 
-    /* Hero Card */
+    /* Open Editorial Hero */
     .hero {
-      position: relative;
       display: grid;
       grid-template-columns: auto minmax(0, 1fr);
-      gap: 32px;
+      gap: 36px;
       align-items: center;
-      padding: 34px;
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      background: var(--card);
-      box-shadow: var(--shadow-md);
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(500px circle at 0% 0%, var(--accent-soft), transparent 60%);
-      pointer-events: none;
+      padding: 16px 0 44px;
+      border-bottom: 1px solid var(--line);
     }
 
     .avatar-wrap {
       position: relative;
-      width: 132px;
-      height: 132px;
+      width: 136px;
+      height: 136px;
       padding: 4px;
-      border-radius: 22px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 10px 25px -10px var(--accent-glow);
+      border-radius: 26px;
+      background: linear-gradient(135deg, var(--indigo), var(--teal), var(--amber));
+      box-shadow: var(--shadow-md);
+      transform: rotate(-2deg);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
       flex-shrink: 0;
+    }
+
+    .avatar-wrap:hover {
+      transform: rotate(0deg) scale(1.03);
     }
 
     .avatar {
       display: block;
       width: 100%;
       height: 100%;
-      border-radius: 18px;
+      border-radius: 22px;
       object-fit: cover;
-      background: var(--card);
+      background: var(--card-solid);
     }
 
     .status-dot {
       position: absolute;
-      right: -3px;
-      bottom: -3px;
+      right: -2px;
+      bottom: -2px;
       width: 18px;
       height: 18px;
       border-radius: 50%;
       background: #10b981;
-      border: 3px solid var(--card);
-      box-shadow: 0 0 0 1px var(--line);
-    }
-
-    .hero-content {
-      position: relative;
-      min-width: 0;
+      border: 3px solid var(--bg);
     }
 
     .hero-badges {
@@ -301,19 +283,19 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 3px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
       border: 1px solid var(--line);
-      background: var(--bg);
+      background: var(--card);
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--muted);
     }
 
@@ -321,41 +303,41 @@
       border-color: transparent;
       background: var(--indigo-soft);
       color: var(--indigo);
-      font-weight: 550;
+      font-weight: 600;
     }
 
     .pill.teal {
       border-color: transparent;
       background: var(--teal-soft);
       color: var(--teal);
-      font-weight: 550;
-    }
-
-    .pill.amber {
-      border-color: transparent;
-      background: var(--amber-soft);
-      color: var(--amber);
-      font-weight: 550;
+      font-weight: 600;
     }
 
     .pill.rose {
       border-color: transparent;
       background: var(--rose-soft);
       color: var(--rose);
-      font-weight: 550;
+      font-weight: 600;
     }
 
     .pill.emerald {
       border-color: transparent;
       background: var(--emerald-soft);
       color: var(--emerald);
-      font-weight: 550;
+      font-weight: 600;
+    }
+
+    .pill.amber {
+      border-color: transparent;
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-weight: 600;
     }
 
     .hero h1 {
       margin: 0;
       font-family: var(--font-serif);
-      font-size: clamp(2rem, 4.5vw, 2.75rem);
+      font-size: clamp(2.1rem, 4.8vw, 2.95rem);
       font-weight: 700;
       line-height: 1.15;
       letter-spacing: -0.025em;
@@ -363,25 +345,25 @@
 
     .secondary-name {
       margin-left: 0.28em;
-      font-size: 0.65em;
+      font-size: 0.62em;
       font-weight: 500;
       color: var(--muted);
       white-space: nowrap;
     }
 
     .hero-subtitle {
-      margin: 10px 0 0;
-      font-size: 1.03rem;
+      margin: 12px 0 0;
+      font-size: 1.05rem;
       color: var(--muted);
-      max-width: 60ch;
+      max-width: 58ch;
     }
 
     .hero-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px 20px;
+      gap: 8px 22px;
       margin-top: 14px;
-      font-size: 0.88rem;
+      font-size: 0.89rem;
       color: var(--subtle);
     }
 
@@ -394,7 +376,7 @@
     .hero-meta svg {
       width: 15px;
       height: 15px;
-      color: var(--accent);
+      color: var(--teal);
       flex-shrink: 0;
     }
 
@@ -403,37 +385,37 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
-      margin-top: 20px;
+      margin-top: 22px;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 8px 14px;
-      border-radius: 10px;
+      padding: 8px 15px;
+      border-radius: 999px;
       border: 1px solid var(--line);
-      background: var(--bg);
+      background: var(--card);
       color: var(--text);
       font-size: 0.88rem;
       font-weight: 500;
       cursor: pointer;
       font-family: inherit;
-      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .btn:hover {
-      transform: translateY(-1px);
+      transform: translateY(-2px);
       border-color: var(--line-strong);
-      background: var(--card-hover);
+      box-shadow: var(--shadow-sm);
       text-decoration: none;
     }
 
     .btn.primary {
       border-color: transparent;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      background: linear-gradient(135deg, var(--indigo), var(--teal));
       color: #ffffff;
-      box-shadow: 0 6px 18px -6px var(--accent-glow);
+      box-shadow: 0 8px 20px -8px var(--indigo-soft);
     }
 
     .btn.primary:hover {
@@ -449,7 +431,7 @@
 
     /* Sections */
     section {
-      margin-top: 52px;
+      margin-top: 56px;
     }
 
     .section-head {
@@ -457,204 +439,156 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 18px;
+      margin-bottom: 22px;
     }
 
     .section-title {
       margin: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
       font-family: var(--font-serif);
-      font-size: 1.45rem;
-      font-weight: 600;
+      font-size: 1.48rem;
+      font-weight: 650;
       letter-spacing: -0.015em;
     }
 
     .section-kicker {
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--subtle);
     }
 
-    /* Interactive Card Base */
-    .card {
-      position: relative;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: var(--card);
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-      overflow: hidden;
-    }
-
-    .card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(
-        360px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-        var(--accent-soft),
-        transparent 65%
-      );
-      opacity: 0;
-      transition: opacity 0.25s ease;
-      pointer-events: none;
-    }
-
-    .card:hover::after {
-      opacity: 1;
-    }
-
-    .card:hover {
-      border-color: var(--line-strong);
-      box-shadow: var(--shadow-md);
-      transform: translateY(-2px);
-    }
-
-    /* About & Education Split */
-    .about-grid {
+    /* Open Editorial Prose + Vertical Timeline */
+    .profile-split {
       display: grid;
-      grid-template-columns: 1.55fr 1fr;
-      gap: 18px;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 44px;
+      align-items: start;
     }
 
-    .about-card {
-      padding: 26px 28px;
+    .prose {
+      position: relative;
+      padding-left: 20px;
+      border-left: 2px solid var(--indigo-soft);
     }
 
-    .about-card p {
-      margin: 0 0 12px;
+    .prose p {
+      margin: 0 0 16px;
       color: var(--muted);
+      font-size: 1.02rem;
+      line-height: 1.8;
     }
 
-    .about-card p:last-child {
+    .prose p:last-child {
       margin-bottom: 0;
     }
 
-    .about-card strong {
+    .prose strong {
       color: var(--text);
       font-weight: 600;
     }
 
-    .edu-card {
-      padding: 26px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
+    /* Vertical Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 26px;
+      display: grid;
+      gap: 24px;
     }
 
-    .edu-label {
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--teal), var(--rose), var(--indigo));
+      opacity: 0.35;
+      border-radius: 2px;
+    }
+
+    .tl-item {
+      position: relative;
+    }
+
+    .tl-dot {
+      position: absolute;
+      left: -26px;
+      top: 6px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 3px solid var(--teal);
+      box-shadow: 0 0 0 4px var(--teal-soft);
+    }
+
+    .tl-dot.rose {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 4px var(--rose-soft);
+    }
+
+    .tl-dot.indigo {
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 4px var(--indigo-soft);
+    }
+
+    .tl-time {
       font-family: var(--font-mono);
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      margin-bottom: 6px;
+      font-size: 0.76rem;
+      color: var(--subtle);
+      margin-bottom: 4px;
     }
 
-    .edu-school {
+    .tl-title {
       margin: 0;
-      font-size: 1.08rem;
+      font-size: 1.04rem;
       font-weight: 650;
       color: var(--text);
-    }
-
-    .edu-item + .edu-item {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px dashed var(--line);
-    }
-
-    .edu-degree {
-      margin: 5px 0 0;
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-
-    .edu-submeta {
-      margin: 4px 0 0;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--subtle);
-    }
-
-    .edu-time {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--subtle);
-      padding-top: 12px;
-      border-top: 1px dashed var(--line);
-    }
-
-    .exp-card {
-      margin-top: 18px;
-      padding: 24px 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      border-left: 3px solid var(--rose);
-    }
-
-    .exp-main {
-      min-width: 0;
-    }
-
-    .exp-header {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .exp-company {
-      margin: 0;
-      font-size: 1.08rem;
-      font-weight: 650;
-      color: var(--text);
-    }
-
-    .exp-desc {
-      margin: 8px 0 0;
-      font-size: 0.94rem;
+    .tl-sub {
+      margin: 4px 0 0;
+      font-size: 0.92rem;
       color: var(--muted);
+      line-height: 1.55;
     }
 
-    .exp-time {
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      color: var(--subtle);
-      white-space: nowrap;
+    .tl-sub strong {
+      color: var(--text);
+      font-weight: 600;
     }
 
-    /* Research Interests Bento */
-    .bento-3 {
+    /* Open-Canvas Research Interests (No heavy boxes) */
+    .interests-row {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+      gap: 24px;
     }
 
-    .interest-card {
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    .interest-item {
+      padding: 18px 20px;
+      border-radius: 18px;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .interest-item:hover {
+      transform: translateY(-3px);
+      background: var(--card);
     }
 
     .icon-box {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
       display: grid;
       place-items: center;
       background: var(--indigo-soft);
       color: var(--indigo);
-      flex-shrink: 0;
+      margin-bottom: 14px;
     }
 
     .icon-box.rose {
@@ -667,126 +601,74 @@
       color: var(--teal);
     }
 
-    .interest-card.tone-indigo:hover { border-color: var(--indigo); }
-    .interest-card.tone-rose:hover { border-color: var(--rose); }
-    .interest-card.tone-teal:hover { border-color: var(--teal); }
-
     .icon-box svg {
-      width: 19px;
-      height: 19px;
+      width: 21px;
+      height: 21px;
     }
 
-    .interest-card h3 {
+    .interest-item h3 {
       margin: 0;
-      font-size: 1rem;
+      font-size: 1.05rem;
       font-weight: 650;
       color: var(--text);
     }
 
-    .interest-card p {
-      margin: 0;
-      font-size: 0.9rem;
+    .interest-item p {
+      margin: 8px 0 0;
+      font-size: 0.92rem;
       color: var(--muted);
-      line-height: 1.55;
+      line-height: 1.6;
     }
 
-    /* Featured Writing Banner */
-    .writing-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      padding: 26px 28px;
-      color: inherit;
-      background: linear-gradient(135deg, var(--card) 55%, var(--amber-soft));
-    }
-
-    .writing-banner:hover {
-      text-decoration: none;
-      border-color: var(--amber);
-    }
-
-    .writing-tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .writing-banner h3 {
-      margin: 0;
-      font-family: var(--font-serif);
-      font-size: 1.32rem;
-      font-weight: 650;
-      color: var(--text);
-    }
-
-    .writing-banner p {
-      margin: 6px 0 0;
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
-
-    .writing-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 15px;
-      border-radius: 10px;
-      background: var(--amber-soft);
-      color: var(--amber);
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      font-weight: 600;
-      white-space: nowrap;
-      transition: transform 0.15s ease;
-    }
-
-    .writing-banner:hover .writing-cta {
-      transform: translateX(3px);
-    }
-
-    /* Life / Hobbies & Toolbox Grid */
-    .life-grid {
+    /* Lively Bottom Mix: Hobby + Compact Toolbox + Understated Blog */
+    .life-mix {
       display: grid;
       grid-template-columns: 1.35fr 1fr;
-      gap: 18px;
+      gap: 28px;
+      align-items: start;
     }
 
-    .hobby-card {
-      padding: 24px 26px;
+    .hobby-feature {
       display: flex;
       align-items: flex-start;
       gap: 18px;
+      padding: 22px 24px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--emerald-soft), var(--teal-soft));
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .hobby-feature:hover {
+      transform: translateY(-2px);
+      border-color: var(--emerald);
     }
 
     .hobby-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
       display: grid;
       place-items: center;
-      background: linear-gradient(135deg, var(--emerald-soft), var(--teal-soft));
+      background: var(--card-solid);
       color: var(--emerald);
+      box-shadow: var(--shadow-sm);
       flex-shrink: 0;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .tool-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      flex-shrink: 0;
+    .hobby-feature:hover .hobby-icon {
+      transform: rotate(-10deg) scale(1.06);
     }
 
     .hobby-icon svg {
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
     }
 
     .hobby-body h3 {
       margin: 0;
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       font-weight: 650;
       color: var(--text);
       display: flex;
@@ -798,23 +680,21 @@
       margin: 8px 0 0;
       font-size: 0.93rem;
       color: var(--muted);
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
-    .tools-card {
-      padding: 24px 26px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
+    .side-stack {
+      display: grid;
+      gap: 18px;
     }
 
-    .tools-title {
+    .mini-label {
       font-family: var(--font-mono);
       font-size: 0.74rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--accent);
+      color: var(--subtle);
+      margin-bottom: 10px;
     }
 
     .tools-chips {
@@ -829,19 +709,51 @@
     .tools-chips li {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       padding: 6px 12px;
-      border-radius: 8px;
+      border-radius: 999px;
       border: 1px solid var(--line);
-      background: var(--bg);
+      background: var(--card);
       font-family: var(--font-mono);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--text);
     }
 
-    .tools-note {
-      font-size: 0.86rem;
-      color: var(--subtle);
+    .tool-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Compact, understated blog link */
+    .blog-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px dashed var(--line-strong);
+      color: var(--muted);
+      font-size: 0.9rem;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .blog-inline:hover {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .blog-inline strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .blog-inline .arrow {
+      font-family: var(--font-mono);
+      color: var(--amber);
     }
 
     /* Footer */
@@ -873,9 +785,9 @@
       bottom: 24px;
       transform: translateX(-50%) translateY(16px);
       padding: 9px 16px;
-      border-radius: 10px;
+      border-radius: 999px;
       border: 1px solid var(--line-strong);
-      background: var(--card);
+      background: var(--card-solid);
       color: var(--text);
       font-family: var(--font-mono);
       font-size: 0.82rem;
@@ -904,11 +816,12 @@
     }
 
     /* Responsive */
-    @media (max-width: 820px) {
-      .about-grid,
-      .life-grid,
-      .bento-3 {
+    @media (max-width: 840px) {
+      .profile-split,
+      .interests-row,
+      .life-mix {
         grid-template-columns: 1fr;
+        gap: 28px;
       }
     }
 
@@ -919,26 +832,13 @@
 
       .hero {
         grid-template-columns: 1fr;
-        padding: 24px;
-        gap: 20px;
+        gap: 22px;
+        padding-bottom: 32px;
       }
 
       .avatar-wrap {
-        width: 96px;
-        height: 96px;
-      }
-
-      .writing-banner {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 22px;
-      }
-
-      .exp-card {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 22px;
-        gap: 12px;
+        width: 104px;
+        height: 104px;
       }
 
       footer {
@@ -979,7 +879,6 @@
         <nav class="nav-links" aria-label="Section navigation">
           <a href="#about" data-i18n="nav_about">About</a>
           <a href="#interests" data-i18n="nav_interests">Interests</a>
-          <a href="#writing" data-i18n="nav_writing">Writing</a>
           <a href="#life" data-i18n="nav_life">Life</a>
         </nav>
 
@@ -1003,20 +902,20 @@
   </header>
 
   <div class="page" id="top">
-    <!-- Hero -->
+    <!-- Open Editorial Hero -->
     <section class="hero" aria-label="Introduction" style="margin-top: 0;">
       <div class="avatar-wrap">
         <img
           class="avatar"
           src="https://avatars.githubusercontent.com/u/170010613?v=4"
           alt="Portrait of Qunyao Du"
-          width="132"
-          height="132"
+          width="136"
+          height="136"
         />
         <span class="status-dot" title="Active in AI & LLM Research"></span>
       </div>
 
-      <div class="hero-content">
+      <div>
         <div class="hero-badges">
           <span class="pill accent" data-i18n="hero_badge">AI Undergraduate · HIT '27</span>
           <span class="pill teal" data-i18n="hero_phd_badge">2027 Direct Ph.D. · SCIR DI</span>
@@ -1046,13 +945,7 @@
         </div>
 
         <div class="hero-actions">
-          <a class="btn primary" href="https://www.qydu.top/blog/">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
-            </svg>
-            <span data-i18n="btn_blog">Read Blog</span>
-          </a>
-          <a class="btn" href="https://github.com/CryoLogicat" target="_blank" rel="noopener noreferrer">
+          <a class="btn primary" href="https://github.com/CryoLogicat" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"></path>
             </svg>
@@ -1083,70 +976,66 @@
       </div>
     </section>
 
-    <!-- About & Education -->
+    <!-- About & Timeline -->
     <section id="about" class="reveal">
       <div class="section-head">
-        <h2 class="section-title" data-i18n="sec_about_title">About &amp; Education</h2>
+        <h2 class="section-title" data-i18n="sec_about_title">About &amp; Journey</h2>
         <span class="section-kicker" data-i18n="sec_about_kicker">01 / PROFILE</span>
       </div>
 
-      <div class="about-grid">
-        <div class="card about-card">
+      <div class="profile-split">
+        <div class="prose">
           <p data-i18n="about_p1">
-            I am an undergraduate student majoring in <strong>Artificial Intelligence</strong> at the School of Future Technology, Harbin Institute of Technology. I am building a solid foundation across natural language processing, machine learning, deep learning, and reinforcement learning.
+            I am an undergraduate student majoring in <strong>Artificial Intelligence</strong> at the School of Future Technology, Harbin Institute of Technology, and an incoming <strong>2027 Direct Ph.D.</strong> student at the <strong>DI Group, HIT SCIR Lab</strong>, advised by <strong>Prof. Xiao Ding</strong>. I am building a solid foundation across natural language processing, machine learning, deep learning, and reinforcement learning.
           </p>
           <p data-i18n="about_p2">
             My current focus lies in <strong>Large Language Models</strong> and <strong>AI Agents</strong>—especially how models plan, invoke tools, and reason reliably in multi-turn interactive environments.
           </p>
         </div>
 
-        <div class="card edu-card">
-          <div>
-            <div class="edu-label" data-i18n="edu_label">Education</div>
-            <div class="edu-item">
-              <h3 class="edu-school" data-i18n="edu_phd_school">HIT SCIR Lab · DI Group</h3>
-              <p class="edu-degree" data-i18n="edu_phd_degree">Incoming Direct Ph.D. Student · Advisor: Prof. Xiao Ding</p>
-              <div class="edu-submeta" data-i18n="edu_phd_time">2027 – Incoming</div>
-            </div>
-            <div class="edu-item">
-              <h3 class="edu-school" data-i18n="edu_school">Harbin Institute of Technology</h3>
-              <p class="edu-degree" data-i18n="edu_degree">
-                B.E. in Artificial Intelligence<br />
-                School of Future Technology
-              </p>
-              <div class="edu-submeta" data-i18n="edu_time">2023 – Present</div>
-            </div>
+        <div class="timeline" aria-label="Education and Experience Timeline">
+          <div class="tl-item">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <div class="tl-time" data-i18n="edu_phd_time">2027 – Incoming</div>
+            <h3 class="tl-title">
+              <span data-i18n="edu_phd_school">HIT SCIR Lab · DI Group</span>
+              <span class="pill teal" data-i18n="tl_phd_tag">Direct Ph.D.</span>
+            </h3>
+            <p class="tl-sub" data-i18n="edu_phd_degree">Incoming Direct Ph.D. Student · Advisor: <strong>Prof. Xiao Ding</strong></p>
           </div>
-          <div class="edu-time">
-            <span data-i18n="hero_location">Harbin, China</span>
-          </div>
-        </div>
-      </div>
 
-      <div class="card exp-card">
-        <div class="exp-main">
-          <div class="edu-label" data-i18n="exp_label">Experience</div>
-          <div class="exp-header">
-            <h3 class="exp-company" data-i18n="exp_company">Du Xiaoman Financial (度小满)</h3>
-            <span class="pill rose" data-i18n="exp_badge">Industry-University Intern</span>
+          <div class="tl-item">
+            <span class="tl-dot rose" aria-hidden="true"></span>
+            <div class="tl-time" data-i18n="exp_time">2026.09 – Present</div>
+            <h3 class="tl-title">
+              <span data-i18n="exp_company">Du Xiaoman Financial (度小满)</span>
+              <span class="pill rose" data-i18n="exp_badge">Industry-University Intern</span>
+            </h3>
+            <p class="tl-sub" data-i18n="exp_desc">Research focus: <strong>Face Forgery Detection</strong>.</p>
           </div>
-          <p class="exp-desc" data-i18n="exp_desc">
-            Research focus: <strong>Face Forgery Detection</strong>.
-          </p>
+
+          <div class="tl-item">
+            <span class="tl-dot indigo" aria-hidden="true"></span>
+            <div class="tl-time" data-i18n="edu_time">2023 – Present</div>
+            <h3 class="tl-title">
+              <span data-i18n="edu_school">Harbin Institute of Technology</span>
+              <span class="pill accent" data-i18n="tl_be_tag">B.E.</span>
+            </h3>
+            <p class="tl-sub" data-i18n="edu_degree">B.E. in Artificial Intelligence, School of Future Technology</p>
+          </div>
         </div>
-        <div class="exp-time" data-i18n="exp_time">2026.09 – Present</div>
       </div>
     </section>
 
-    <!-- Research Interests -->
+    <!-- Research Interests (Open-canvas floating blocks) -->
     <section id="interests" class="reveal">
       <div class="section-head">
         <h2 class="section-title" data-i18n="sec_interests_title">Research Interests</h2>
         <span class="section-kicker" data-i18n="sec_interests_kicker">02 / FOCUS</span>
       </div>
 
-      <div class="bento-3">
-        <div class="card interest-card tone-indigo">
+      <div class="interests-row">
+        <div class="interest-item">
           <div class="icon-box">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 2a4 4 0 0 0-4 4v2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2V6a4 4 0 0 0-4-4Z"></path>
@@ -1157,7 +1046,7 @@
           <p data-i18n="int_1_desc">Understanding pre-training, alignment, and reasoning mechanisms in modern language models.</p>
         </div>
 
-        <div class="card interest-card tone-rose">
+        <div class="interest-item">
           <div class="icon-box rose">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"></path>
@@ -1167,7 +1056,7 @@
           <p data-i18n="int_2_desc">Designing autonomous agents capable of planning, tool invocation, and reliable task execution.</p>
         </div>
 
-        <div class="card interest-card tone-teal">
+        <div class="interest-item">
           <div class="icon-box teal">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M3 3v18h18"></path>
@@ -1180,36 +1069,15 @@
       </div>
     </section>
 
-    <!-- Writing -->
-    <section id="writing" class="reveal">
-      <div class="section-head">
-        <h2 class="section-title" data-i18n="sec_writing_title">Writing</h2>
-        <span class="section-kicker" data-i18n="sec_writing_kicker">03 / BLOG</span>
-      </div>
-
-      <a class="card writing-banner" href="https://www.qydu.top/blog/">
-        <div>
-          <div class="writing-tag-row">
-            <span class="pill amber">qydu.top/blog</span>
-            <span class="pill" data-i18n="blog_tag_1">Paper Notes</span>
-            <span class="pill" data-i18n="blog_tag_2">Agents &amp; RL</span>
-          </div>
-          <h3>Half a Page · 半页书</h3>
-          <p data-i18n="blog_desc">Reading notes and technical reflections on LLM papers, AI agents, and reinforcement learning.</p>
-        </div>
-        <span class="writing-cta" data-i18n="blog_cta">Visit Blog ↗</span>
-      </a>
-    </section>
-
-    <!-- Life & Toolbox -->
+    <!-- Life, Toolbox & Compact Blog -->
     <section id="life" class="reveal">
       <div class="section-head">
-        <h2 class="section-title" data-i18n="sec_life_title">Hobbies &amp; Toolbox</h2>
-        <span class="section-kicker" data-i18n="sec_life_kicker">04 / BEYOND CODE</span>
+        <h2 class="section-title" data-i18n="sec_life_title">Beyond Research</h2>
+        <span class="section-kicker" data-i18n="sec_life_kicker">03 / LIFE &amp; NOTES</span>
       </div>
 
-      <div class="life-grid">
-        <div class="card hobby-card">
+      <div class="life-mix">
+        <div class="hobby-feature">
           <div class="hobby-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="10.5" cy="9.5" r="6.5"></circle>
@@ -1228,16 +1096,23 @@
           </div>
         </div>
 
-        <div class="card tools-card">
+        <div class="side-stack">
           <div>
-            <div class="tools-title" data-i18n="tools_title">Toolbox</div>
-            <ul class="tools-chips" style="margin-top: 12px;">
+            <div class="mini-label" data-i18n="tools_title">Toolbox</div>
+            <ul class="tools-chips">
               <li><span class="tool-dot" style="background: #3b82f6;"></span>Python</li>
               <li><span class="tool-dot" style="background: #ee4c2c;"></span>PyTorch</li>
               <li><span class="tool-dot" style="background: #f05032;"></span>Git / GitHub</li>
             </ul>
           </div>
-          <span class="tools-note" data-i18n="tools_note">Always learning &amp; building.</span>
+
+          <div>
+            <div class="mini-label" data-i18n="blog_label">Notes</div>
+            <a class="blog-inline" href="https://www.qydu.top/blog/">
+              <span data-i18n="blog_inline_text"><strong>Half a Page · 半页书</strong> — occasional study notes</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -1257,36 +1132,34 @@
           page_title: 'Qunyao Du · 杜群瑶',
           nav_about: 'About',
           nav_interests: 'Interests',
-          nav_writing: 'Writing',
           nav_life: 'Life',
           lang_btn: '中文',
           theme_light: 'Light',
           theme_dark: 'Dark',
           hero_badge: "AI Undergraduate · HIT '27",
-          hero_phd_badge: "2027 Direct Ph.D. · SCIR DI",
+          hero_phd_badge: '2027 Direct Ph.D. · SCIR DI',
           hero_name: 'Qunyao Du <span class="secondary-name">杜群瑶</span>',
           hero_subtitle: 'Exploring how Large Language Models reason, use tools, and learn from interactive environments via Reinforcement Learning.',
           hero_school: 'School of Future Technology, Harbin Institute of Technology',
           hero_location: 'Harbin, China',
-          btn_blog: 'Read Blog',
           btn_email: 'Email',
           btn_copy: 'Copy Email',
-          sec_about_title: 'About, Education &amp; Experience',
+          sec_about_title: 'About &amp; Journey',
           sec_about_kicker: '01 / PROFILE',
           about_p1: 'I am an undergraduate student majoring in <strong>Artificial Intelligence</strong> at the School of Future Technology, Harbin Institute of Technology, and an incoming <strong>2027 Direct Ph.D.</strong> student at the <strong>DI Group, HIT SCIR Lab</strong>, advised by <strong>Prof. Xiao Ding</strong>. I am building a solid foundation across natural language processing, machine learning, deep learning, and reinforcement learning.',
           about_p2: 'My current focus lies in <strong>Large Language Models</strong> and <strong>AI Agents</strong>—especially how models plan, invoke tools, and reason reliably in multi-turn interactive environments.',
-          edu_label: 'Education',
           edu_phd_school: 'HIT SCIR Lab · DI Group',
-          edu_phd_degree: 'Incoming Direct Ph.D. Student · Advisor: Prof. Xiao Ding',
+          tl_phd_tag: 'Direct Ph.D.',
+          edu_phd_degree: 'Incoming Direct Ph.D. Student · Advisor: <strong>Prof. Xiao Ding</strong>',
           edu_phd_time: '2027 – Incoming',
-          edu_school: 'Harbin Institute of Technology',
-          edu_degree: 'B.E. in Artificial Intelligence<br />School of Future Technology',
-          edu_time: '2023 – Present',
-          exp_label: 'Experience',
           exp_company: 'Du Xiaoman Financial (度小满)',
           exp_badge: 'Industry-University Intern',
           exp_desc: 'Research focus: <strong>Face Forgery Detection</strong>.',
           exp_time: '2026.09 – Present',
+          edu_school: 'Harbin Institute of Technology',
+          tl_be_tag: 'B.E.',
+          edu_degree: 'B.E. in Artificial Intelligence, School of Future Technology',
+          edu_time: '2023 – Present',
           sec_interests_title: 'Research Interests',
           sec_interests_kicker: '02 / FOCUS',
           int_1_title: 'LLMs &amp; NLP',
@@ -1295,19 +1168,14 @@
           int_2_desc: 'Designing autonomous agents capable of planning, tool invocation, and reliable task execution.',
           int_3_title: 'Reinforcement Learning',
           int_3_desc: 'Training reasoning policies in stochastic, multi-turn interactive environments.',
-          sec_writing_title: 'Writing',
-          sec_writing_kicker: '03 / BLOG',
-          blog_tag_1: 'Paper Notes',
-          blog_tag_2: 'Agents &amp; RL',
-          blog_desc: 'Reading notes and technical reflections on LLM papers, AI agents, and reinforcement learning.',
-          blog_cta: 'Visit Blog ↗',
-          sec_life_title: 'Hobbies &amp; Toolbox',
-          sec_life_kicker: '04 / BEYOND CODE',
+          sec_life_title: 'Beyond Research',
+          sec_life_kicker: '03 / LIFE &amp; NOTES',
           hobby_title: 'Table Tennis',
           hobby_badge: 'Hobby',
           hobby_desc: 'Outside of code and papers, I enjoy playing table tennis—it keeps my mind sharp, improves reflexes, and is my favorite way to recharge after studying.',
           tools_title: 'Toolbox',
-          tools_note: 'Always learning &amp; building.',
+          blog_label: 'Notes',
+          blog_inline_text: '<strong>Half a Page · 半页书</strong> — occasional study notes',
           footer_copy: '© 2026 Qunyao Du (CryoLogicat) · Hosted on GitHub Pages',
           footer_top: 'Back to top ↑',
           toast_copied: 'Email copied: qunyao.du@foxmail.com'
@@ -1316,7 +1184,6 @@
           page_title: '杜群瑶 · Qunyao Du',
           nav_about: '关于',
           nav_interests: '研究方向',
-          nav_writing: '博客',
           nav_life: '生活',
           lang_btn: 'EN',
           theme_light: '浅色',
@@ -1327,25 +1194,24 @@
           hero_subtitle: '专注于大语言模型推理、AI Agent 工具调用，以及强化学习在交互式环境中的训练与应用。',
           hero_school: '哈尔滨工业大学 · 未来技术学院',
           hero_location: '黑龙江 · 哈尔滨',
-          btn_blog: '阅读博客',
           btn_email: '发送邮件',
           btn_copy: '复制邮箱',
-          sec_about_title: '简介、教育与经历',
+          sec_about_title: '简介与成长轨迹',
           sec_about_kicker: '01 / 个人简介',
           about_p1: '我是哈尔滨工业大学未来技术学院<strong>人工智能</strong>专业的一名本科生，将于 2027 年在<strong>哈尔滨工业大学赛尔实验室（SCIR）DI 组</strong>直博，师从<strong>丁效教授</strong>。目前正在系统夯实自然语言处理、机器学习、深度学习与强化学习等基础理论与工程实践。',
           about_p2: '我当前的研究兴趣集中在<strong>大语言模型（LLM）</strong>与 <strong>AI 智能体（AI Agents）</strong>，重点关注模型如何在多轮交互环境中进行规划、调用工具并稳定完成复杂任务。',
-          edu_label: '教育背景',
           edu_phd_school: '哈尔滨工业大学 · 赛尔实验室 DI 组',
-          edu_phd_degree: '2027 级直博生（拟入学）· 导师：丁效教授',
+          tl_phd_tag: '直博',
+          edu_phd_degree: '2027 级直博生（拟入学）· 导师：<strong>丁效教授</strong>',
           edu_phd_time: '2027 – 直博',
-          edu_school: '哈尔滨工业大学',
-          edu_degree: '人工智能专业 · 工学学士（在读）<br />未来技术学院',
-          edu_time: '2023 – 至今',
-          exp_label: '实习经历',
           exp_company: '度小满',
           exp_badge: '校企合作实习',
           exp_desc: '研究内容：<strong>人脸伪造检测</strong>。',
           exp_time: '2026.09 – 至今',
+          edu_school: '哈尔滨工业大学',
+          tl_be_tag: '本科',
+          edu_degree: '人工智能专业 · 未来技术学院',
+          edu_time: '2023 – 至今',
           sec_interests_title: '研究兴趣',
           sec_interests_kicker: '02 / 研究方向',
           int_1_title: '大语言模型与 NLP',
@@ -1354,19 +1220,14 @@
           int_2_desc: '研究具备自主规划、工具调用与多步可靠执行能力的智能体系统。',
           int_3_title: '强化学习',
           int_3_desc: '关注在随机、多轮交互环境中通过强化学习训练与优化推理策略。',
-          sec_writing_title: '博客写作',
-          sec_writing_kicker: '03 / 技术随笔',
-          blog_tag_1: '论文笔记',
-          blog_tag_2: 'Agents &amp; RL',
-          blog_desc: '记录大语言模型论文精读、AI Agent 实践以及强化学习相关的学习笔记与思考。',
-          blog_cta: '访问博客 ↗',
-          sec_life_title: '兴趣爱好与常用工具',
-          sec_life_kicker: '04 / 生活与工具',
+          sec_life_title: '科研之外',
+          sec_life_kicker: '03 / 生活与随笔',
           hobby_title: '乒乓球',
           hobby_badge: '兴趣爱好',
           hobby_desc: '科研与写代码之外，我非常喜欢打乒乓球——既能锻炼敏捷反应与专注力，也是平时学习之余放松身心的最佳方式。',
           tools_title: '常用工具',
-          tools_note: '保持好奇，持续学习与实践。',
+          blog_label: '随笔笔记',
+          blog_inline_text: '<strong>半页书 · Half a Page</strong> — 偶尔记录学习笔记',
           footer_copy: '© 2026 杜群瑶 (CryoLogicat) · 部署于 GitHub Pages',
           footer_top: '返回顶部 ↑',
           toast_copied: '已复制邮箱：qunyao.du@foxmail.com'
@@ -1407,8 +1268,7 @@
             : '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>';
       }
 
-      var initialLang = root.getAttribute('data-lang') || 'en';
-      applyLanguage(initialLang);
+      applyLanguage(root.getAttribute('data-lang') || 'en');
 
       langToggle.addEventListener('click', function () {
         var nextLang = root.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
@@ -1446,15 +1306,6 @@
       } else if (copyBtn) {
         copyBtn.style.display = 'none';
       }
-
-      // Card spotlight hover effect
-      document.querySelectorAll('.card').forEach(function (card) {
-        card.addEventListener('mousemove', function (e) {
-          var rect = card.getBoundingClientRect();
-          card.style.setProperty('--mouse-x', (e.clientX - rect.left) + 'px');
-          card.style.setProperty('--mouse-y', (e.clientY - rect.top) + 'px');
-        });
-      });
 
       // Scroll reveal
       if ('IntersectionObserver' in window) {
