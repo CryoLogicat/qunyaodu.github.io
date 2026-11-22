@@ -511,10 +511,23 @@
       color: var(--text);
     }
 
+    .edu-item + .edu-item {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--line);
+    }
+
     .edu-degree {
       margin: 5px 0 0;
       font-size: 0.92rem;
       color: var(--muted);
+    }
+
+    .edu-submeta {
+      margin: 4px 0 0;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--subtle);
     }
 
     .edu-time {
@@ -1015,15 +1028,21 @@
         <div class="card edu-card">
           <div>
             <div class="edu-label" data-i18n="edu_label">Education</div>
-            <h3 class="edu-school" data-i18n="edu_school">Harbin Institute of Technology</h3>
-            <p class="edu-degree" data-i18n="edu_degree">
-              B.E. in Artificial Intelligence<br />
-              School of Future Technology
-            </p>
+            <div class="edu-item">
+              <h3 class="edu-school" data-i18n="edu_phd_school">HIT SCIR Lab · DI Group</h3>
+              <p class="edu-degree" data-i18n="edu_phd_degree">Incoming Direct Ph.D. Student</p>
+              <div class="edu-submeta" data-i18n="edu_phd_time">2027 – Incoming</div>
+            </div>
+            <div class="edu-item">
+              <h3 class="edu-school" data-i18n="edu_school">Harbin Institute of Technology</h3>
+              <p class="edu-degree" data-i18n="edu_degree">
+                B.E. in Artificial Intelligence<br />
+                School of Future Technology
+              </p>
+              <div class="edu-submeta" data-i18n="edu_time">2023 – Present</div>
+            </div>
           </div>
           <div class="edu-time">
-            <span data-i18n="edu_time">2023 – Present</span>
-            <span>·</span>
             <span data-i18n="hero_location">Harbin, China</span>
           </div>
         </div>
@@ -1178,9 +1197,12 @@
           btn_copy: 'Copy Email',
           sec_about_title: 'About, Education &amp; Experience',
           sec_about_kicker: '01 / PROFILE',
-          about_p1: 'I am an undergraduate student majoring in <strong>Artificial Intelligence</strong> at the School of Future Technology, Harbin Institute of Technology. I am building a solid foundation across natural language processing, machine learning, deep learning, and reinforcement learning.',
+          about_p1: 'I am an undergraduate student majoring in <strong>Artificial Intelligence</strong> at the School of Future Technology, Harbin Institute of Technology, and an incoming <strong>2027 Direct Ph.D.</strong> student at the <strong>DI Group, HIT SCIR Lab</strong>. I am building a solid foundation across natural language processing, machine learning, deep learning, and reinforcement learning.',
           about_p2: 'My current focus lies in <strong>Large Language Models</strong> and <strong>AI Agents</strong>—especially how models plan, invoke tools, and reason reliably in multi-turn interactive environments.',
           edu_label: 'Education',
+          edu_phd_school: 'HIT SCIR Lab · DI Group',
+          edu_phd_degree: 'Incoming Direct Ph.D. Student',
+          edu_phd_time: '2027 – Incoming',
           edu_school: 'Harbin Institute of Technology',
           edu_degree: 'B.E. in Artificial Intelligence<br />School of Future Technology',
           edu_time: '2023 – Present',
@@ -1233,9 +1255,12 @@
           btn_copy: '复制邮箱',
           sec_about_title: '简介、教育与经历',
           sec_about_kicker: '01 / 个人简介',
-          about_p1: '我是哈尔滨工业大学未来技术学院<strong>人工智能</strong>专业的一名本科生，目前正在系统夯实自然语言处理、机器学习、深度学习与强化学习等基础理论与工程实践。',
+          about_p1: '我是哈尔滨工业大学未来技术学院<strong>人工智能</strong>专业的一名本科生，将于 2027 年在<strong>哈尔滨工业大学赛尔实验室（SCIR）DI 组</strong>直博。目前正在系统夯实自然语言处理、机器学习、深度学习与强化学习等基础理论与工程实践。',
           about_p2: '我当前的研究兴趣集中在<strong>大语言模型（LLM）</strong>与 <strong>AI 智能体（AI Agents）</strong>，重点关注模型如何在多轮交互环境中进行规划、调用工具并稳定完成复杂任务。',
           edu_label: '教育背景',
+          edu_phd_school: '哈尔滨工业大学 · 赛尔实验室 DI 组',
+          edu_phd_degree: '2027 级直博生（拟入学）',
+          edu_phd_time: '2027 – 直博',
           edu_school: '哈尔滨工业大学',
           edu_degree: '人工智能专业 · 工学学士（在读）<br />未来技术学院',
           edu_time: '2023 – 至今',
